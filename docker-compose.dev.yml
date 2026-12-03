@@ -1,0 +1,58 @@
+name: vhouse-backend-dev
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: shipir_dev
+      POSTGRES_USER: shipir
+      POSTGRES_PASSWORD: vhouse_local_only
+    volumes: [postgres_dev_data:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U shipir -d shipir_dev"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    restart: unless-stopped
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    working_dir: /app
+    command: ["sh", "-c", "npx prisma generate && npm run db:migrate && npm run dev"]
+    environment:
+      NODE_ENV: development
+      DATABASE_URL: postgresql://shipir:vhouse_local_only@postgres:5432/shipir_dev
+      APP_ORIGIN: http://localhost:${WEB_PORT:-3100}
+      COOKIE_SECURE: "false"
+      TRUST_PROXY_HOPS: "1"
+      HOST: 0.0.0.0
+      PORT: "4000"
+    ports:
+      - "127.0.0.1:${API_PORT:-4100}:4000"
+    volumes:
+      - .:/app
+      - api_node_modules:/app/node_modules
+      - api_generated:/app/src/generated
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      default: {}
+      frontend:
+        aliases: [api]
+    init: true
+    stop_grace_period: 30s
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4000/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      start_period: 60s
+      interval: 10s
+      timeout: 5s
+      retries: 10
+volumes:
+  postgres_dev_data:
+  api_node_modules:
+  api_generated:
+networks:
+  frontend:
+    name: ${VHOUSE_DEV_NETWORK:-vhouse-development}

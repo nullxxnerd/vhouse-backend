@@ -9,3 +9,5 @@ src/generated/
 *.db-journal
 *.db-wal
 *.db-shm
+
+docker.env

@@ -4,3 +4,5 @@ src/generated
 .git
 .env*
 *.db*
+*.tsbuildinfo
+docker.env
