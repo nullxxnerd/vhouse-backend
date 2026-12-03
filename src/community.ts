@@ -95,6 +95,13 @@ export class PostsController {
     return posts.map(formatPost);
   }
 
+  @Get(":id")
+  async one(@Param("id") id: string) {
+    const post = await this.database.post.findUnique({ where: { id }, include: postInclude });
+    if (!post) throw new NotFoundException("این نوشته پیدا نشد.");
+    return formatPost(post);
+  }
+
   @Post()
   async create(@Body() body: unknown, @Req() request: Request) {
     const user = await this.auth.require(request);
