@@ -1,6 +1,6 @@
 # ShipIR Backend
 
-NestJS API for the Persian-first ShipIR maker community. It serves accounts, public maker profiles and their projects and posts, votes, build updates, feedback, help requests, and maker analytics. The web app lives in [build-community](https://github.com/nullxxnerd/build-community).
+NestJS API for the Persian-first ShipIR maker community. It serves accounts, public maker profiles and their projects and posts, votes, build updates, feedback, help requests, and maker analytics. The web app lives in [build-community](https://github.com/nullxxnerd/vhouse).
 
 ## Local setup
 
@@ -18,4 +18,4 @@ The API defaults to port 4000. Set `APP_ORIGIN` to the exact URL serving the fro
 
 Run `npm test` for integration tests and `npm run build` to compile. `GET /health` checks database connectivity.
 
-For production, set `DATABASE_URL` to PostgreSQL and run `npm run db:migrate`. Set the deployed frontend origin in `APP_ORIGIN` and enable secure session cookies for HTTPS. Build with the production database configuration before starting the compiled API. The [deployment guide](https://github.com/nullxxnerd/build-community/blob/main/docs/DEPLOYMENT.md) covers Caddy and backups.
+For production, set `DATABASE_URL` to PostgreSQL and run `npm run db:migrate`. Set the deployed frontend origin in `APP_ORIGIN` and enable secure session cookies for HTTPS. Build with the production database configuration before starting the compiled API. The [deployment guide](https://github.com/nullxxnerd/vhouse/blob/main/docs/DEPLOYMENT.md) covers Caddy and backups.
