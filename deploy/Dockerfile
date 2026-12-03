@@ -7,6 +7,7 @@ COPY package.json bun.lock ./
 RUN bun install --frozen-lockfile
 
 FROM dependencies AS migrate
+COPY --chown=node:node package.json ./
 COPY --chown=node:node prisma prisma
 COPY --chown=node:node prisma.config.ts ./
 COPY --chown=node:node src/database-url.ts src/database-url.ts
